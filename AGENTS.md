@@ -284,8 +284,25 @@ Update `/CHANGELOG.md` for **user-visible changes only** (features, bug fixes, b
 - **PR links**: reference style, e.g. `- Past-tense description of the change. ([#52])`, with the link definition collected at the bottom of the file: `[#52]: https://github.com/shakacode/react_on_rails_rsc/pull/52`.
 - The release version is read from the top changelog heading by `scripts/release.sh`. See `$rsc-update-changelog` for the full flow.
 
-## Agent Workflow Configuration
+## Shaka configuration
 
-Portable shared skills resolve this repo's commands and policy through:
-- **Commands** — Shaka runs the fixed `setup`, `validate`, and `test` scripts in `.agents/shaka/bin/`. The `build` and `shared-skill-dir` helpers stay in the older command directory; see its `README.md`. A missing script means that capability is n/a here.
-- **Shaka seam** — `.agents/shaka/config.yml` is the typed Shaka policy (review, merge preference, branch template). Commands are fixed scripts, not YAML keys. Human-only constraints stay in this file: changelog, `Follow-up:` titles, advisory AI reviewers, batch-closeout auto-merge for ready low-risk PRs, and the private coordination backend. GitHub remains authoritative for live required checks, merge methods, and workflow actions.
+Before acting on this repository's Shaka settings:
+
+- Confirm the repository with `gh repo view --json owner,visibility,defaultBranchRef`. Where
+  GitHub refuses GraphQL, use the trusted installed `shaka repo view OWNER/REPO` instead.
+- Resolve the default branch to its current commit, `SHA`. Load and validate the
+  settings with the trusted installed `shaka seam check --root . --ref SHA` command.
+  Without `--ref`, the command grants no policy or merge authority.
+- Run the fixed command paths it reports from the candidate checkout. Inspect any
+  candidate change to those commands before running them, and never rebuild their
+  behavior from prose.
+- `shaka seam check --root . --local` checks the checkout's syntax only and grants
+  no policy.
+
+`AGENTS.md` keeps the boundaries only a person can set.
+
+The `build` and `shared-skill-dir` helpers stay in `.agents/bin/`; see its `README.md`.
+Human-only constraints stay in this file: changelog, `Follow-up:` titles, advisory AI
+reviewers, batch-closeout auto-merge for ready low-risk PRs, and the private
+coordination backend. GitHub remains authoritative for live required checks, merge
+methods, and workflow actions.
